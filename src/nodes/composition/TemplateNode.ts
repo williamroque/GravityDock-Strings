@@ -7,6 +7,7 @@ export class TemplateNode extends BaseNode {
     readonly displayName = 'Template';
     readonly category = StringsCategory;
     readonly visible = true;
+    readonly allowVectorizeAny = true;
 
     readonly inputs: InputDefinition[] = [
         { name: 'Value 1', acceptsType: 'core:any' }
@@ -29,24 +30,55 @@ export class TemplateNode extends BaseNode {
     ];
 
     async evaluate(inputs: Record<string, any>, properties: Record<string, any>): Promise<Record<string, any>> {
-        let template = String(properties['template'] || '');
+        const templateStr = String(properties['template'] || '');
 
-        for (let i = 1; i <= 100; i++) {
-            const key = `Value ${i}`;
-            if (inputs[key] !== undefined && inputs[key] !== null) {
-                const val = typeof inputs[key] === 'object' ? JSON.stringify(inputs[key]) : String(inputs[key]);
-                const patterns = [
-                    new RegExp(`\\{${i}\\}`, 'g'),
-                    new RegExp(`\\{value_${i}\\}`, 'gi'),
-                    new RegExp(`\\{value${i}\\}`, 'gi'),
-                    new RegExp(`\\{Value\\s+${i}\\}`, 'gi')
-                ];
-                for (const p of patterns) {
-                    template = template.replace(p, val);
+        const renderSingle = (sliceInputs: Record<string, any>): string => {
+            let res = templateStr;
+            for (let i = 1; i <= 100; i++) {
+                const key = 'Value ' + i;
+                if (sliceInputs[key] !== undefined && sliceInputs[key] !== null) {
+                    const val = typeof sliceInputs[key] === 'object' ? JSON.stringify(sliceInputs[key]) : String(sliceInputs[key]);
+                    const patterns = [
+                        new RegExp('\\{' + i + '\\}', 'g'),
+                        new RegExp('\\{value_' + i + '\\}', 'gi'),
+                        new RegExp('\\{value' + i + '\\}', 'gi'),
+                        new RegExp('\\{Value\\s+' + i + '\\}', 'gi')
+                    ];
+                    for (const p of patterns) {
+                        res = res.replace(p, val);
+                    }
+                }
+            }
+            return res;
+        };
+
+        const isExternalVector = typeof inputs['_vectorIndex'] === 'number';
+        let vecLength = -1;
+        let hasArray = false;
+        if (!isExternalVector) {
+            for (let i = 1; i <= 100; i++) {
+                const key = 'Value ' + i;
+                if (Array.isArray(inputs[key])) {
+                    hasArray = true;
+                    if (vecLength === -1 || inputs[key].length < vecLength) {
+                        vecLength = inputs[key].length;
+                    }
                 }
             }
         }
 
-        return { 'Result': template };
+        if (!isExternalVector && hasArray && vecLength >= 0) {
+            const results: string[] = [];
+            for (let idx = 0; idx < vecLength; idx++) {
+                const sliceInputs: Record<string, any> = {};
+                for (const [k, v] of Object.entries(inputs)) {
+                    sliceInputs[k] = Array.isArray(v) ? v[idx] : v;
+                }
+                results.push(renderSingle(sliceInputs));
+            }
+            return { 'Result': results };
+        }
+
+        return { 'Result': renderSingle(inputs) };
     }
 }
