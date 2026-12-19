@@ -18,6 +18,9 @@ import { SplitLinesNode } from './nodes/composition/SplitLinesNode';
 
 import { JsonParseNode } from './nodes/encoding/JsonParseNode';
 import { JsonStringifyNode } from './nodes/encoding/JsonStringifyNode';
+import { UnpackJsonNode } from './nodes/encoding/UnpackJsonNode';
+import { JsonGetNode } from './nodes/encoding/JsonGetNode';
+import { JsonToDataframeNode } from './nodes/encoding/JsonToDataframeNode';
 import { Base64EncodeNode } from './nodes/encoding/Base64EncodeNode';
 import { Base64DecodeNode } from './nodes/encoding/Base64DecodeNode';
 import { UrlEncodeNode } from './nodes/encoding/UrlEncodeNode';
@@ -45,6 +48,9 @@ const nodes = [
     new SplitLinesNode(),
     new JsonParseNode(),
     new JsonStringifyNode(),
+    new UnpackJsonNode(),
+    new JsonGetNode(),
+    new JsonToDataframeNode(),
     new Base64EncodeNode(),
     new Base64DecodeNode(),
     new UrlEncodeNode(),
