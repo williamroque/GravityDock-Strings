@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class Base64EncodeNode extends BaseNode {
     readonly typeId = 'string-base64-encode';
     readonly displayName = 'Base64 Encode';
+    readonly description = 'Encodes a UTF-8 text string into its Base64 representation.';
     readonly category = StringsCategory;
     readonly visible = true;
 

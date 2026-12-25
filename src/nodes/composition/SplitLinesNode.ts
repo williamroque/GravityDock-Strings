@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class SplitLinesNode extends BaseNode {
     readonly typeId = 'string-split-lines';
     readonly displayName = 'Split Lines';
+    readonly description = 'Splits text on line breaks into a string array with optional trimming and empty-line removal.';
     readonly category = StringsCategory;
     readonly visible = true;
 

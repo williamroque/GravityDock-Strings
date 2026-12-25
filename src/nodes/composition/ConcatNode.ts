@@ -6,6 +6,7 @@ import { unescapeString } from '../../utils/stringUtils';
 export class ConcatNode extends BaseNode {
     readonly typeId = 'string-concat';
     readonly displayName = 'Concatenate';
+    readonly description = 'Concatenates two or more input strings into one string using an optional separator.';
     readonly category = StringsCategory;
     readonly visible = true;
 

@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class JsonStringifyNode extends BaseNode {
     readonly typeId = 'string-json-stringify';
     readonly displayName = 'JSON Stringify';
+    readonly description = 'Serializes structured data into a JSON string with optional pretty-printing and configurable indentation.';
     readonly category = StringsCategory;
     readonly visible = true;
 

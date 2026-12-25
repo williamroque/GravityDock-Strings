@@ -13,6 +13,7 @@ import {
 export class UnpackJsonNode extends BaseNode {
     readonly typeId = 'string-unpack-json';
     readonly displayName = 'Unpack JSON';
+    readonly description = 'Unpacks fields from a JSON object into individual output ports in auto-discovery or pinned mode, plus remaining keys.';
     readonly category = StringsCategory;
     readonly visible = true;
 

@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class EndsWithNode extends BaseNode {
     readonly typeId = 'string-ends-with';
     readonly displayName = 'Ends With';
+    readonly description = 'Checks whether text ends with a given suffix with configurable case sensitivity.';
     readonly category = StringsCategory;
     readonly visible = true;
 

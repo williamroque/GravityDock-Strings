@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class ContainsNode extends BaseNode {
     readonly typeId = 'string-contains';
     readonly displayName = 'Contains';
+    readonly description = 'Checks whether text contains a substring and outputs the match flag and first index.';
     readonly category = StringsCategory;
     readonly visible = true;
 

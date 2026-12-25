@@ -6,6 +6,7 @@ import { parseJsonInput, getByPath, coerceValue } from '../../utils/jsonPath';
 export class JsonGetNode extends BaseNode {
     readonly typeId = 'string-json-get';
     readonly displayName = 'JSON Get';
+    readonly description = 'Reads a value from JSON text or data by dot/bracket path with optional type coercion and fallback default.';
     readonly category = StringsCategory;
     readonly visible = true;
 

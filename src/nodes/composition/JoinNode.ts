@@ -6,6 +6,7 @@ import { unescapeString } from '../../utils/stringUtils';
 export class JoinNode extends BaseNode {
     readonly typeId = 'string-join';
     readonly displayName = 'Join';
+    readonly description = 'Joins an array of strings into a single string separated by a delimiter.';
     readonly category = StringsCategory;
     readonly visible = true;
 

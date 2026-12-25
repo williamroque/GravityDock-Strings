@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class UrlEncodeNode extends BaseNode {
     readonly typeId = 'string-url-encode';
     readonly displayName = 'URL Encode';
+    readonly description = 'Percent-encodes a string as a URL component or full URI.';
     readonly category = StringsCategory;
     readonly visible = true;
 

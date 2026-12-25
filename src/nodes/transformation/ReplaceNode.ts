@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class ReplaceNode extends BaseNode {
     readonly typeId = 'string-replace';
     readonly displayName = 'Replace';
+    readonly description = 'Replaces literal or regex matches in text with optional global and case-sensitivity settings.';
     readonly category = StringsCategory;
     readonly visible = true;
 

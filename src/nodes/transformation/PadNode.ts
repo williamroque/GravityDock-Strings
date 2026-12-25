@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class PadNode extends BaseNode {
     readonly typeId = 'string-pad';
     readonly displayName = 'Pad';
+    readonly description = 'Pads the start or end of text to a target length using a specified pad string.';
     readonly category = StringsCategory;
     readonly visible = true;
 

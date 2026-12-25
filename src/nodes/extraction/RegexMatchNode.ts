@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class RegexMatchNode extends BaseNode {
     readonly typeId = 'string-regex-match';
     readonly displayName = 'Regex Match';
+    readonly description = 'Matches text against a regular expression and outputs match status, full match, all matches, and named groups.';
     readonly category = StringsCategory;
     readonly visible = true;
 

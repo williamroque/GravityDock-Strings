@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class SliceNode extends BaseNode {
     readonly typeId = 'string-slice';
     readonly displayName = 'Slice';
+    readonly description = 'Extracts a substring between a start index and an optional end index.';
     readonly category = StringsCategory;
     readonly visible = true;
 

@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class UrlDecodeNode extends BaseNode {
     readonly typeId = 'string-url-decode';
     readonly displayName = 'URL Decode';
+    readonly description = 'Decodes a percent-encoded URL component or full URI back into plain text.';
     readonly category = StringsCategory;
     readonly visible = true;
 

@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class TrimNode extends BaseNode {
     readonly typeId = 'string-trim';
     readonly displayName = 'Trim';
+    readonly description = 'Trims whitespace from the start, end, or both ends of text and optionally collapses internal spaces.';
     readonly category = StringsCategory;
     readonly visible = true;
 

@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class StartsWithNode extends BaseNode {
     readonly typeId = 'string-starts-with';
     readonly displayName = 'Starts With';
+    readonly description = 'Checks whether text starts with a given prefix with configurable case sensitivity.';
     readonly category = StringsCategory;
     readonly visible = true;
 

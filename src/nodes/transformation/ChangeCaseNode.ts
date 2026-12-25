@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class ChangeCaseNode extends BaseNode {
     readonly typeId = 'string-change-case';
     readonly displayName = 'Change Case';
+    readonly description = 'Converts text to uppercase, lowercase, capitalize, title, camel, kebab, or snake case.';
     readonly category = StringsCategory;
     readonly visible = true;
 

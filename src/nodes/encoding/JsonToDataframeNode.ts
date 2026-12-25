@@ -6,6 +6,7 @@ import { parseJsonInput, getByPath, isPlainObject, flattenObject } from '../../u
 export class JsonToDataframeNode extends BaseNode {
     readonly typeId = 'string-json-to-dataframe';
     readonly displayName = 'JSON to Dataframe';
+    readonly description = 'Converts a JSON array or object (optionally at a path) into a dataframe with optional nested-object flattening.';
     readonly category = StringsCategory;
     readonly visible = true;
 

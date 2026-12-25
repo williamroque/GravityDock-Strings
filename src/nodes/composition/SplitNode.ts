@@ -6,6 +6,7 @@ import { unescapeString } from '../../utils/stringUtils';
 export class SplitNode extends BaseNode {
     readonly typeId = 'string-split';
     readonly displayName = 'Split';
+    readonly description = 'Splits text by a literal or regex delimiter into a string array with optional trimming and empty-item filtering.';
     readonly category = StringsCategory;
     readonly visible = true;
 

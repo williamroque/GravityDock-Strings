@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class TemplateNode extends BaseNode {
     readonly typeId = 'string-template';
     readonly displayName = 'Template';
+    readonly description = 'Interpolates input values into a text template using placeholders like {1} or {value_1}, supporting array vectorization.';
     readonly category = StringsCategory;
     readonly visible = true;
     readonly allowVectorizeAny = true;

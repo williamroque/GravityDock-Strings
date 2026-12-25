@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class JsonParseNode extends BaseNode {
     readonly typeId = 'string-json-parse';
     readonly displayName = 'JSON Parse';
+    readonly description = 'Parses a JSON string into structured data and reports success status and any parse error.';
     readonly category = StringsCategory;
     readonly visible = true;
 

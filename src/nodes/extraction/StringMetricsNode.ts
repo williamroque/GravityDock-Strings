@@ -5,6 +5,7 @@ import { StringsCategory } from '../../category';
 export class StringMetricsNode extends BaseNode {
     readonly typeId = 'string-metrics';
     readonly displayName = 'String Metrics';
+    readonly description = 'Computes the character length, word count, and line count of a text string.';
     readonly category = StringsCategory;
     readonly visible = true;
 
